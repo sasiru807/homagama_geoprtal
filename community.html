@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community | Homagama</title>
+<meta name="description" content="Leave a comment, suggest a Geoportal update, and connect with the Homagama community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .board{max-width:760px;}
+  .comment-form{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); margin-bottom:36px;}
+  .form-row{margin-bottom:16px;}
+  .form-row label{display:block; font-size:.82rem; font-weight:600; margin-bottom:6px; color:var(--forest-2);}
+  .form-row input, .form-row textarea, .form-row select{
+    width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:2px;
+    font-family:var(--body); font-size:.95rem; background:var(--paper);
+  }
+  .form-row textarea{resize:vertical; min-height:90px;}
+  .form-hint{font-size:.78rem; color:var(--ink-soft); margin-top:4px;}
+  .comment-card{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-bottom:12px; box-shadow:var(--shadow);}
+  .comment-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:6px;}
+  .comment-top strong{font-family:var(--display); font-size:1.02rem; color:var(--forest-2);}
+  .comment-top time{font-family:var(--mono); font-size:.7rem; color:var(--ink-soft);}
+  .comment-card p{margin:0; color:var(--ink-soft); font-size:.94rem;}
+  .comment-delete{background:none; border:none; color:var(--clay); font-family:var(--mono); font-size:.72rem; cursor:pointer; margin-top:8px; padding:0;}
+  .empty-state{color:var(--ink-soft); font-size:.92rem; padding:20px 0;}
+  .social-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .social-chip{
+    display:flex; align-items:center; gap:10px; padding:14px 18px; background:var(--white);
+    border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); text-decoration:none;
+    color:var(--ink); font-weight:600; font-size:.92rem; flex:1; min-width:220px;
+  }
+  .social-chip svg{width:22px; height:22px; color:var(--teal); flex:none;}
+  .badge-note{font-size:.78rem; color:var(--ink-soft); font-family:var(--mono);}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-text"><strong>Homagama</strong><span>Geoportal website</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle"><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">History &amp; Culture</a></li>
+      <li><a href="geoportal.html">Geoportal</a></li>
+      <li><a href="community.html" class="active">Community</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" style="padding:64px 0 48px;">
+  <div class="wrap">
+    <div class="hero-eyebrow">Get involved</div>
+    <h1 style="max-width:20ch;">Talk to your <em>neighbours</em></h1>
+    <p class="hero-sub">Leave a comment for other visitors, suggest a place the Geoportal is missing, or find the village's social channels.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap board">
+    <div class="section-head">
+      <div class="eyebrow">Visitor comments</div>
+      <h2>Community board</h2>
+      <p class="badge-note">Comments are stored in your browser only (no server), so they're visible to you on this device — swap in a real backend (e.g. Firebase or a simple form service) before going live so everyone can see the same board.</p>
+    </div>
+
+    <form class="comment-form" id="commentForm">
+      <div class="form-row">
+        <label for="cName">Name</label>
+        <input type="text" id="cName" placeholder="Your name" required maxlength="60">
+      </div>
+      <div class="form-row">
+        <label for="cMsg">Comment</label>
+        <textarea id="cMsg" placeholder="Share a question, memory, or feedback about Homagama…" required maxlength="500"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Post comment</button>
+    </form>
+
+    <div id="commentList"></div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="wrap board">
+    <div class="section-head">
+      <div class="eyebrow">Help us map it</div>
+      <h2>Suggest a Geoportal addition</h2>
+      <p>Know a landmark, shop, temple or bus halt that isn't on the <a href="geoportal.html">Geoportal</a> yet? Suggest it here — approved suggestions get added to <code>data/landmarks.geojson</code> by hand.</p>
+    </div>
+
+    <form class="comment-form" id="suggestForm">
+      <div class="form-row">
+        <label for="sPlace">Place name</label>
+        <input type="text" id="sPlace" placeholder="e.g. Homagama Sunday Fair" required maxlength="80">
+      </div>
+      <div class="form-row">
+        <label for="sCat">Category</label>
+        <select id="sCat">
+          <option value="civic">Civic &amp; Government</option>
+          <option value="health">Health</option>
+          <option value="education">Education</option>
+          <option value="transport">Transport</option>
+          <option value="landmark">Landmark</option>
+          <option value="religious">Religious</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="sDesc">Why it should be on the map</label>
+        <textarea id="sDesc" placeholder="A short description and, if you know it, its approximate location…" maxlength="400"></textarea>
+      </div>
+      <button type="submit" class="btn btn-clay">Submit suggestion</button>
+      <p class="form-hint">Suggestions are saved locally as a to-do list for the site owner — see below.</p>
+    </form>
+
+    <div id="suggestList"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Contact Us</h4>
+        <p style="color:#9fb0a2;font-size:.9rem;max-width:32ch;">Tel: +94 70 326 4638</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">History &amp; Culture</a></li>
+          <li><a href="geoportal.html">Geoportal</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Data</h4>
+        <ul>
+          <li><a href="data/landmarks.geojson" download>Download landmarks (.geojson)</a></li>
+          <li><a href="https://www.openstreetmap.org/#map=14/6.8433/80.0032" target="_blank" rel="noopener">View area on OpenStreetMap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="community.html">Community board</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Homagama Geoportal website</span>
+      <span>sasiru_himan</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/community.js"></script>
+</body>
+</html>

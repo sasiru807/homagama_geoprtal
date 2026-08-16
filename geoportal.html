@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geoportal | Homagama</title>
+<meta name="description" content="Interactive Geoportal for Homagama — browse, filter and download geospatial data for the village.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/geoportal.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-text"><strong>Homagama</strong><span>Geoportal website</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" id="navToggle"><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">History &amp; Culture</a></li>
+      <li><a href="geoportal.html" class="active">Geoportal</a></li>
+      <li><a href="community.html">Community</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="gp-hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">Village Geoportal</div>
+    <h1>Find, view and download Homagama's spatial data</h1>
+    <p>Browse civic, health, education, transport and heritage sites across the village. Filter by category, search by name, measure distances, and export the underlying dataset as GeoJSON for use in QGIS, ArcGIS or Google Earth.</p>
+    <div class="gp-hero-meta">
+      <span><strong>Base map:</strong> OpenStreetMap &amp; Esri World Imagery (free)</span>
+      <span><strong>Engine:</strong> Leaflet.js</span>
+      <span><strong>Records:</strong> <span id="recordCount">12</span> points</span>
+    </div>
+  </div>
+</section>
+
+<section class="gp-app">
+  <div class="wrap">
+    <div class="gp-layout">
+
+      <aside class="gp-sidebar">
+        <h2>Browse the data</h2>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin:0;">Toggle categories, search, or click a result to fly to it on the map.</p>
+        <input type="search" class="gp-search" id="gpSearch" placeholder="Search landmarks…">
+
+        <div class="gp-filters" id="gpFilters"></div>
+
+        <div class="gp-toolbar">
+          <button class="btn btn-ghost btn-sm" id="btnResetView">Reset view</button>
+          <button class="btn btn-ghost btn-sm" id="btnMeasure">Measure distance</button>
+        </div>
+
+        <ul class="gp-list" id="gpList"></ul>
+      </aside>
+
+      <div class="gp-map-col">
+        <div style="position:relative;">
+          <div id="map"></div>
+          <div class="measure-badge" id="measureBadge">Click two points on the map…</div>
+        </div>
+
+        <div class="gp-map-note">
+          <span>Data source: village survey (student-collected) · coordinates approximate — see metadata in the GeoJSON file</span>
+          <span>Center: 6.8433° N, 80.0032° E</span>
+        </div>
+
+        <div class="gp-legend" id="gpLegend"></div>
+
+        <div class="data-callout">
+          <strong>Get the data.</strong> Every point shown here lives in <code>data/landmarks.geojson</code> — open it in any text editor, QGIS or Google My Maps to add, edit or extend it. Use the button below to download the full dataset, or click any marker's popup for a single-point OpenStreetMap link.
+          <div style="margin-top:12px;">
+            <a class="btn btn-clay btn-sm" href="data/landmarks.geojson" download>Download all data (.geojson)</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Homagama Geo-Platform</h4>
+        <p style="color:#9fb0a2;font-size:.9rem;max-width:32ch;">A community website and Geoportal built for PL1106: Communication Technologies, University of Moratuwa.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">History &amp; Culture</a></li>
+          <li><a href="geoportal.html">Geoportal</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Data</h4>
+        <ul>
+          <li><a href="data/landmarks.geojson" download>Download landmarks (.geojson)</a></li>
+          <li><a href="https://www.openstreetmap.org/#map=14/6.8433/80.0032" target="_blank" rel="noopener">View area on OpenStreetMap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="community.html">Community board</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Homagama Geoportal website</span>
+      <span>sasiru_himan</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/leaflet/leaflet.js"></script>
+<script src="js/main.js"></script>
+<script src="js/geoportal.js"></script>
+</body>
+</html>

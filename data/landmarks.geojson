@@ -1,0 +1,130 @@
+{
+  "type": "FeatureCollection",
+  "name": "homagama_landmarks",
+  "metadata": {
+    "note": "Coordinates are best-effort approximations derived from public references (Wikipedia, OpenStreetMap listings) for coursework purposes. Refine with a GPS survey or Google Maps for higher positional accuracy before any official use.",
+    "crs": "EPSG:4326"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Homagama Junction",
+        "category": "landmark",
+        "description": "The town's central crossroads and commercial heart, marked by the Anagarika Dharmapala statue.",
+        "address": "High Level Road / Avissawella Road, Homagama"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0032, 6.8433] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Homagama Pradeshiya Sabha",
+        "category": "civic",
+        "description": "The local council office, established 1987, responsible for civic administration of the Homagama area.",
+        "address": "Homagama town centre"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0044, 6.8440] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Homagama Base Hospital",
+        "category": "health",
+        "description": "The main public healthcare facility serving the Homagama divisional secretariat area.",
+        "address": "Hospital Road, Homagama"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0009, 6.8456] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Homagama Railway Station",
+        "category": "transport",
+        "description": "Station on the Homagama rail line, located opposite the base hospital, connecting to Maradana and Avissawella.",
+        "address": "Station Road, Homagama"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0006, 6.8461] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Homagama Central College",
+        "category": "education",
+        "description": "A national school offering grades 6–13, on Court Road.",
+        "address": "Court Road, Homagama"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0055, 6.8420] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Homagama Maha Vidyalaya",
+        "category": "education",
+        "description": "A provincial school offering grades 1–11, on Athurugiriya Road.",
+        "address": "Athurugiriya Road, Homagama"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0091, 6.8471] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "NSBM Green University",
+        "category": "education",
+        "description": "Sri Lanka's largest non-state degree-awarding institution, set on a green campus at Pitipana.",
+        "address": "Mahenwaththa, Pitipana, Homagama"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0392, 6.8158] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sri Lanka Institute of Nanotechnology (SLINTEC)",
+        "category": "civic",
+        "description": "Nanoscience Park driving applied nanotechnology research and industry partnerships.",
+        "address": "Pitipana, Homagama"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0375, 6.8175] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Buddhist and Pali University of Sri Lanka",
+        "category": "education",
+        "description": "State university dedicated to Buddhist studies and the Pali language.",
+        "address": "Pitipana, Homagama"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0365, 6.8143] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Homagama Public Market",
+        "category": "civic",
+        "description": "Fish, produce and general goods market close to the town junction.",
+        "address": "Colombo–Batticaloa Highway, Homagama"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0038, 6.8438] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Anagarika Dharmapala Statue",
+        "category": "landmark",
+        "description": "Monument at Homagama Junction commemorating the Buddhist revivalist and nationalist leader.",
+        "address": "Homagama Junction"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0030, 6.8431] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Your local temple (edit me)",
+        "category": "religious",
+        "description": "Example entry — replace the name, description and coordinates with your neighbourhood viharaya, church, kovil or mosque.",
+        "address": "Add address"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0060, 6.8410] }
+    }
+  ]
+}
